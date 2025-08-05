@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Base colors */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.45 0.12 140);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.45 0.12 140);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.45 0.12 140);
+
+  /* Ethiopian Green Primary */
+  --primary: oklch(0.45 0.20 140);
+  --primary-foreground: oklch(0.98 0 0);
+
+  /* Golden Yellow Secondary */
+  --secondary: oklch(0.85 0.15 85);
+  --secondary-foreground: oklch(0.45 0.12 140);
+
+  --muted: oklch(0.96 0.02 140);
+  --muted-foreground: oklch(0.65 0.08 140);
+
+  /* Red Accent */
+  --accent: oklch(0.65 0.25 25);
+  --accent-foreground: oklch(0.98 0 0);
+
+  --destructive: oklch(0.65 0.30 25);
+  --destructive-foreground: oklch(0.98 0 0);
+
+  --border: oklch(0.90 0.02 140);
+  --input: oklch(0.95 0.02 140);
+  --ring: oklch(0.45 0.20 140);
+
+  --radius: 0.75rem;
+
+  /* Brand Colors */
+  --ethio-green: oklch(0.45 0.20 140);
+  --ethio-yellow: oklch(0.85 0.15 85);
+  --ethio-red: oklch(0.65 0.25 25);
+  --ethio-gold: oklch(0.80 0.15 70);
+
+  /* Sidebar Theme */
+  --sidebar: oklch(0.98 0 0);
+  --sidebar-foreground: oklch(0.45 0.12 140);
+  --sidebar-primary: oklch(0.45 0.20 140);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.95 0.02 140);
+  --sidebar-accent-foreground: oklch(0.45 0.20 140);
+  --sidebar-border: oklch(0.88 0.02 140);
+  --sidebar-ring: oklch(0.45 0.20 140);
+
+  --gradient-primary: linear-gradient(135deg, hsl(var(--ethio-green)), hsl(var(--ethio-yellow)));
+  --gradient-hero: linear-gradient(135deg,
+      oklch(0.45 0.20 140) 0%,
+      /* ethio-green */
+      oklch(0.50 0.18 140) 50%,
+      /* mid green */
+      oklch(0.85 0.15 85) 100%
+      /* ethio-yellow */
+    );
+
+  --gradient-header: linear-gradient(
+    90deg,
+    oklch(0.45 0.20 140) 0%,     /* ethio-green */
+    oklch(0.85 0.15 85) 50%,      /* ethio-yellow */
+    oklch(0.45 0.20 140) 100%     /* ethio-green */
+  );
+}
+
+.dark {
+  --background: oklch(0.15 0.03 240);
+  --foreground: oklch(0.98 0.02 210);
+
+  --card: oklch(0.15 0.03 240);
+  --card-foreground: oklch(0.98 0.02 210);
+
+  --popover: oklch(0.15 0.03 240);
+  --popover-foreground: oklch(0.98 0.02 210);
+
+  --primary: oklch(0.98 0.02 210);
+  --primary-foreground: oklch(0.25 0.05 222);
+
+  --secondary: oklch(0.25 0.05 217);
+  --secondary-foreground: oklch(0.98 0.02 210);
+
+  --muted: oklch(0.25 0.05 217);
+  --muted-foreground: oklch(0.70 0.05 215);
+
+  --accent: oklch(0.25 0.05 217);
+  --accent-foreground: oklch(0.98 0.02 210);
+
+  --destructive: oklch(0.40 0.15 0);
+  --destructive-foreground: oklch(0.98 0.02 210);
+
+  --border: oklch(0.25 0.05 217);
+  --input: oklch(0.25 0.05 217);
+  --ring: oklch(0.85 0.05 213);
+
+  --sidebar: oklch(0.15 0.02 240);
+  --sidebar-foreground: oklch(0.96 0.01 240);
+  --sidebar-primary: oklch(0.60 0.20 224);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.20 0.01 240);
+  --sidebar-accent-foreground: oklch(0.96 0.01 240);
+  --sidebar-border: oklch(0.20 0.01 240);
+  --sidebar-ring: oklch(0.70 0.25 217);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+@layer utilities {
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-header {
+    background-image: var(--gradient-header);
+  }
+}
